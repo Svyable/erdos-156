@@ -1,9 +1,60 @@
-name: verify
-on: [push, pull_request]
+name: Erdős 156 phase-rigidity Lean replay
+on:
+  push:
+    branches: [main, 'research/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos156-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
-  check:
-    runs-on: ubuntu-latest
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 check.py
-      - run: python3 -O check.py
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+      - name: Resolve exact dependency lock and required caches
+        run: |
+          set -euo pipefail
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          git diff --exit-code -- lake-manifest.json
+          lake exe cache get Mathlib.Tactic.NormNum Mathlib.Tactic.Linarith Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Rat.Cast.Order Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Int.Interval Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Tactic.FieldSimp Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.SpecialFunctions.Complex.Log Mathlib.Analysis.Real.Pi.Bounds Mathlib.Algebra.Ring.GeomSum
+      - name: Build phase theorem, sharp disk bound, eventual coefficients
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          lean --version
+          lake build PhaseRigidity PhaseGrid PhaseSidon PhaseSharp
+      - name: Standard-axiom audits
+        run: |
+          set -euo pipefail
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|unsafe|native_decide)([^[:alnum:]_]|$)' PhaseRigidity.lean PhaseGrid.lean PhaseSidon.lean PhaseSharp.lean; then
+            echo 'Forbidden proof escape' >&2
+            exit 1
+          fi
+          lake env lean -DwarningAsError=true PhaseAudit.lean | tee phase-audit.log
+          python3 audit_phase.py phase-audit.log
+          lake env lean -DwarningAsError=true PhaseSharpAudit.lean | tee phase-sharp-audit.log
+          python3 audit_sharp.py phase-sharp-audit.log
+      - name: Independent exact rational replay
+        run: |
+          set -euo pipefail
+          python3 check.py
+          python3 -O check.py
+          python3 check_phase.py
+          python3 -O check_phase.py
+          python3 check_sharp.py
+          python3 -O check_sharp.py

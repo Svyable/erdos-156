@@ -1,0 +1,25 @@
+module
+public import PhaseSidon
+
+#print axioms Erdos156MomentDeficit.radialCube_neg
+#print axioms Erdos156MomentDeficit.radialCube_factor
+#print axioms Erdos156MomentDeficit.cubic_disk_polynomial
+#print axioms Erdos156MomentDeficit.radial_disk_inequality
+#print axioms Erdos156MomentDeficit.radial_real_lower
+#print axioms Erdos156MomentDeficit.unit_re_cube
+#print axioms Erdos156MomentDeficit.real_cExpect
+#print axioms Erdos156MomentDeficit.third_harmonic_tangent
+#print axioms Erdos156MomentDeficit.phase_scalar_gap
+#print axioms Erdos156MomentDeficit.centeredPhase_norm
+#print axioms Erdos156MomentDeficit.phase_triple
+#print axioms Erdos156MomentDeficit.centeredPhase_triple
+#print axioms Erdos156MomentDeficit.centered_character_mul
+#print axioms Erdos156MomentDeficit.signed_centered_factor
+#print axioms Erdos156MomentDeficit.centered_grid_sine
+#print axioms Erdos156MomentDeficit.centered_grid_first
+#print axioms Erdos156MomentDeficit.centered_grid_third
+#print axioms Erdos156MomentDeficit.signed_grid_tv_phase
+#print axioms Erdos156MomentDeficit.maximalStrongSidon_phase_gap
+#print axioms Erdos156MomentDeficit.phase_gap_cubic_branch
+#print axioms Erdos156MomentDeficit.phase_effective_coefficient
+#print axioms Erdos156MomentDeficit.phase_eventual_lower_constant
