@@ -1,0 +1,51 @@
+name = "erdos156MomentDeficit"
+version = "0.1.0"
+defaultTargets = ["PhaseSharp"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FiniteMoments"
+
+[[lean_lib]]
+name = "FiniteTV"
+
+[[lean_lib]]
+name = "SidonCoverage"
+
+[[lean_lib]]
+name = "ProductLaw"
+
+[[lean_lib]]
+name = "SidonProbability"
+
+[[lean_lib]]
+name = "MomentPolynomial"
+
+[[lean_lib]]
+name = "UniformGrid"
+
+[[lean_lib]]
+name = "SidonGap"
+
+[[lean_lib]]
+name = "FourierCore"
+
+[[lean_lib]]
+name = "FourierGap"
+
+[[lean_lib]]
+name = "PhaseRigidity"
+
+[[lean_lib]]
+name = "PhaseGrid"
+
+[[lean_lib]]
+name = "PhaseSidon"
+
+[[lean_lib]]
+name = "PhaseSharp"

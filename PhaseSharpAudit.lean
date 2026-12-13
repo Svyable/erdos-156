@@ -1,0 +1,13 @@
+module
+public import PhaseSharp
+
+#print axioms Erdos156MomentDeficit.radial_disk_sharp_large
+#print axioms Erdos156MomentDeficit.radial_disk_sharp_large_eq
+#print axioms Erdos156MomentDeficit.cubic_disk_polynomial_eq_iff
+#print axioms Erdos156MomentDeficit.third_harmonic_tangent_sharp
+#print axioms Erdos156MomentDeficit.phase_scalar_gap_sharp
+#print axioms Erdos156MomentDeficit.signed_grid_tv_sharp
+#print axioms Erdos156MomentDeficit.maximalStrongSidon_sharp_gap
+#print axioms Erdos156MomentDeficit.sharp_gap_cubic_branch
+#print axioms Erdos156MomentDeficit.sharp_effective_coefficient
+#print axioms Erdos156MomentDeficit.sharp_eventual_lower_constant
